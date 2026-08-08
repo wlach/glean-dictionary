@@ -34,6 +34,14 @@ npm install
 npm run dev
 ```
 
+The metadata build emits both the JSON resources used by the site and a
+queryable `public/data/glean_dictionary.duckdb` database. Because Netlify
+publishes `public`, both formats are included in deployments. The database has
+typed tables for applications, app IDs, pings, ping tables, Glean metrics, and
+legacy metrics. Metric variants, their ping-specific data, and BigQuery schema
+fields are normalized into child tables, with convenience views providing their
+application-specific context.
+
 If that worked, you should be able to see a local version of Glean at
 http://localhost:5555
 
