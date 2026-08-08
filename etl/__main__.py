@@ -4,6 +4,7 @@ import os
 
 import click
 
+from .duckdb import write_duckdb_metadata
 from .firefox_legacy_etl import write_firefox_legacy_metadata
 from .glean_etl import write_glean_metadata
 
@@ -27,6 +28,7 @@ def build_metadata(output_directory, functions_directory, app_names):
         app_names=app_names,
     )
     write_firefox_legacy_metadata(output_directory, functions_directory)
+    write_duckdb_metadata(output_directory)
 
 
 if __name__ == "__main__":
